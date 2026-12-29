@@ -1,0 +1,1489 @@
+{
+  "labels": [
+    {
+      "incident": {
+        "id": "INC-D8DEE249A102",
+        "cluster": "sentinel-lab",
+        "namespace": "sentinel-series",
+        "resource": "cart",
+        "kind": "Pod",
+        "category": "Configuration error",
+        "severity": "High",
+        "evidence": [
+          "configmap \"missing-settings\" not found",
+          "CreateContainerConfigError"
+        ],
+        "at": 1798561020,
+        "changes": [
+          {
+            "name": "control",
+            "namespace": "sentinel-series",
+            "at": 1798560936,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-series",
+            "at": 1798560933,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-series",
+            "at": 1798560930,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-series",
+            "at": 1798560928,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-series",
+            "at": 1798560919,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-series",
+            "at": 1798560917,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-series",
+            "at": 1798560915,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-series",
+            "at": 1798560913,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-series",
+            "at": 1798560911,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-series",
+            "at": 1798560908,
+            "revision": "2",
+            "image": "busybox:sentinel-missing-1",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-series",
+            "at": 1798560905,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-series",
+            "at": 1798560903,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 4,
+            "availability": 0.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-series",
+            "at": 1798560898,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 9,
+            "availability": 0.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "control",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:sentinel-missing-1",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "local-path-provisioner",
+            "namespace": "local-path-storage",
+            "at": 1798559677,
+            "revision": "1",
+            "image": "docker.io/kindest/local-path-provisioner:v20251212-v0.29.0-alpha-105-g20ccfc88",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "coredns",
+            "namespace": "kube-system",
+            "at": 1798559677,
+            "revision": "1",
+            "image": "registry.k8s.io/coredns/coredns:v1.13.1",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          }
+        ],
+        "status": "Open",
+        "resolved": null,
+        "resolution": "",
+        "source": "K8sGPT"
+      },
+      "label": "cart",
+      "revision": "2",
+      "xgboost": 1,
+      "recency": 4
+    },
+    {
+      "incident": {
+        "id": "INC-CE88D6B9400E",
+        "cluster": "sentinel-lab",
+        "namespace": "sentinel-series",
+        "resource": "payment-worker",
+        "kind": "Pod",
+        "category": "CrashLoopBackOff",
+        "severity": "Critical",
+        "evidence": [
+          "the termination reason is Error exitCode=1 container=service pod=payment-worker-5c689ff9d7-gjx55",
+          "Repeatedly restarting failed container (4 restarts)"
+        ],
+        "at": 1798561020,
+        "changes": [
+          {
+            "name": "control",
+            "namespace": "sentinel-series",
+            "at": 1798560936,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-series",
+            "at": 1798560933,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-series",
+            "at": 1798560930,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-series",
+            "at": 1798560928,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-series",
+            "at": 1798560919,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-series",
+            "at": 1798560917,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-series",
+            "at": 1798560915,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-series",
+            "at": 1798560913,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-series",
+            "at": 1798560911,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-series",
+            "at": 1798560908,
+            "revision": "2",
+            "image": "busybox:sentinel-missing-1",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-series",
+            "at": 1798560905,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-series",
+            "at": 1798560903,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 4,
+            "availability": 0.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-series",
+            "at": 1798560898,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 9,
+            "availability": 0.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "control",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:sentinel-missing-1",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "local-path-provisioner",
+            "namespace": "local-path-storage",
+            "at": 1798559677,
+            "revision": "1",
+            "image": "docker.io/kindest/local-path-provisioner:v20251212-v0.29.0-alpha-105-g20ccfc88",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "coredns",
+            "namespace": "kube-system",
+            "at": 1798559677,
+            "revision": "1",
+            "image": "registry.k8s.io/coredns/coredns:v1.13.1",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          }
+        ],
+        "status": "Open",
+        "resolved": null,
+        "resolution": "",
+        "source": "K8sGPT"
+      },
+      "label": "payment-worker",
+      "revision": "2",
+      "xgboost": 1,
+      "recency": 12
+    },
+    {
+      "incident": {
+        "id": "INC-5347B80DB4CE",
+        "cluster": "sentinel-lab",
+        "namespace": "sentinel-series",
+        "resource": "shipping",
+        "kind": "Pod",
+        "category": "Pending pod",
+        "severity": "Medium",
+        "evidence": [
+          "0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling."
+        ],
+        "at": 1798561020,
+        "changes": [
+          {
+            "name": "control",
+            "namespace": "sentinel-series",
+            "at": 1798560936,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-series",
+            "at": 1798560933,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-series",
+            "at": 1798560930,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-series",
+            "at": 1798560928,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-series",
+            "at": 1798560919,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-series",
+            "at": 1798560917,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-series",
+            "at": 1798560915,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-series",
+            "at": 1798560913,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-series",
+            "at": 1798560911,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-series",
+            "at": 1798560908,
+            "revision": "2",
+            "image": "busybox:sentinel-missing-1",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-series",
+            "at": 1798560905,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-series",
+            "at": 1798560903,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 4,
+            "availability": 0.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-series",
+            "at": 1798560898,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 9,
+            "availability": 0.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "control",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:sentinel-missing-1",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "local-path-provisioner",
+            "namespace": "local-path-storage",
+            "at": 1798559677,
+            "revision": "1",
+            "image": "docker.io/kindest/local-path-provisioner:v20251212-v0.29.0-alpha-105-g20ccfc88",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "coredns",
+            "namespace": "kube-system",
+            "at": 1798559677,
+            "revision": "1",
+            "image": "registry.k8s.io/coredns/coredns:v1.13.1",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          }
+        ],
+        "status": "Open",
+        "resolved": null,
+        "resolution": "",
+        "source": "K8sGPT"
+      },
+      "label": "shipping",
+      "revision": "2",
+      "xgboost": 1,
+      "recency": 2
+    },
+    {
+      "incident": {
+        "id": "INC-5D543548A791",
+        "cluster": "sentinel-lab",
+        "namespace": "sentinel-series",
+        "resource": "catalog",
+        "kind": "Pod",
+        "category": "ImagePullBackOff",
+        "severity": "High",
+        "evidence": [
+          "Back-off pulling image \"busybox:sentinel-missing-1\": ErrImagePull: rpc error: code = NotFound desc = failed to pull and unpack image \"docker.io/library/busybox:sentinel-missing-1\": failed to resolve reference \"docker.io/library/busybox:sentinel-missing-1\": docker.io/library/busybox:sentinel-missing-1: not found",
+          "ImagePullBackOff"
+        ],
+        "at": 1798561020,
+        "changes": [
+          {
+            "name": "control",
+            "namespace": "sentinel-series",
+            "at": 1798560936,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-series",
+            "at": 1798560933,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-series",
+            "at": 1798560930,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-series",
+            "at": 1798560928,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-series",
+            "at": 1798560919,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-series",
+            "at": 1798560917,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-series",
+            "at": 1798560915,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-series",
+            "at": 1798560913,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-series",
+            "at": 1798560911,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-series",
+            "at": 1798560908,
+            "revision": "2",
+            "image": "busybox:sentinel-missing-1",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-series",
+            "at": 1798560905,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-series",
+            "at": 1798560903,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 4,
+            "availability": 0.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-series",
+            "at": 1798560898,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 9,
+            "availability": 0.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "control",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:sentinel-missing-1",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "local-path-provisioner",
+            "namespace": "local-path-storage",
+            "at": 1798559677,
+            "revision": "1",
+            "image": "docker.io/kindest/local-path-provisioner:v20251212-v0.29.0-alpha-105-g20ccfc88",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "coredns",
+            "namespace": "kube-system",
+            "at": 1798559677,
+            "revision": "1",
+            "image": "registry.k8s.io/coredns/coredns:v1.13.1",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          }
+        ],
+        "status": "Open",
+        "resolved": null,
+        "resolution": "",
+        "source": "K8sGPT"
+      },
+      "label": "catalog",
+      "revision": "2",
+      "xgboost": 1,
+      "recency": 10
+    },
+    {
+      "incident": {
+        "id": "INC-CFA451046DC6",
+        "cluster": "sentinel-lab",
+        "namespace": "sentinel-series",
+        "resource": "checkout",
+        "kind": "Pod",
+        "category": "Readiness probe failed",
+        "severity": "Medium",
+        "evidence": [
+          "Readiness probe failed: "
+        ],
+        "at": 1798561020,
+        "changes": [
+          {
+            "name": "control",
+            "namespace": "sentinel-series",
+            "at": 1798560936,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-series",
+            "at": 1798560933,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-series",
+            "at": 1798560930,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-series",
+            "at": 1798560928,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-series",
+            "at": 1798560919,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-series",
+            "at": 1798560917,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-series",
+            "at": 1798560915,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-series",
+            "at": 1798560913,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-series",
+            "at": 1798560911,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-series",
+            "at": 1798560908,
+            "revision": "2",
+            "image": "busybox:sentinel-missing-1",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-series",
+            "at": 1798560905,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-series",
+            "at": 1798560903,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 4,
+            "availability": 0.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-series",
+            "at": 1798560898,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 9,
+            "availability": 0.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "control",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:sentinel-missing-1",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "local-path-provisioner",
+            "namespace": "local-path-storage",
+            "at": 1798559677,
+            "revision": "1",
+            "image": "docker.io/kindest/local-path-provisioner:v20251212-v0.29.0-alpha-105-g20ccfc88",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "coredns",
+            "namespace": "kube-system",
+            "at": 1798559677,
+            "revision": "1",
+            "image": "registry.k8s.io/coredns/coredns:v1.13.1",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          }
+        ],
+        "status": "Open",
+        "resolved": null,
+        "resolution": "",
+        "source": "K8sGPT"
+      },
+      "label": "checkout",
+      "revision": "2",
+      "xgboost": 1,
+      "recency": 8
+    },
+    {
+      "incident": {
+        "id": "INC-2955C2E578E0",
+        "cluster": "sentinel-lab",
+        "namespace": "sentinel-series",
+        "resource": "email",
+        "kind": "Pod",
+        "category": "Resource exhaustion",
+        "severity": "Critical",
+        "evidence": [
+          "0/1 nodes are available: 1 Insufficient memory. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling."
+        ],
+        "at": 1798561020,
+        "changes": [
+          {
+            "name": "control",
+            "namespace": "sentinel-series",
+            "at": 1798560936,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-series",
+            "at": 1798560933,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-series",
+            "at": 1798560930,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-series",
+            "at": 1798560928,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-series",
+            "at": 1798560919,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-series",
+            "at": 1798560917,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-series",
+            "at": 1798560915,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-series",
+            "at": 1798560913,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-series",
+            "at": 1798560911,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-series",
+            "at": 1798560908,
+            "revision": "2",
+            "image": "busybox:sentinel-missing-1",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-series",
+            "at": 1798560905,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-series",
+            "at": 1798560903,
+            "revision": "2",
+            "image": "busybox:1.36",
+            "config": true,
+            "restarts": 4,
+            "availability": 0.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-series",
+            "at": 1798560898,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "shipping",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "payment-worker",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 9,
+            "availability": 0.0
+          },
+          {
+            "name": "email",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "control",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "checkout",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "catalog",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:sentinel-missing-1",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "cart",
+            "namespace": "sentinel-faults",
+            "at": 1798559745,
+            "revision": "1",
+            "image": "busybox:1.36",
+            "config": false,
+            "restarts": 0,
+            "availability": 0.0
+          },
+          {
+            "name": "local-path-provisioner",
+            "namespace": "local-path-storage",
+            "at": 1798559677,
+            "revision": "1",
+            "image": "docker.io/kindest/local-path-provisioner:v20251212-v0.29.0-alpha-105-g20ccfc88",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          },
+          {
+            "name": "coredns",
+            "namespace": "kube-system",
+            "at": 1798559677,
+            "revision": "1",
+            "image": "registry.k8s.io/coredns/coredns:v1.13.1",
+            "config": false,
+            "restarts": 0,
+            "availability": 1.0
+          }
+        ],
+        "status": "Open",
+        "resolved": null,
+        "resolution": "",
+        "source": "K8sGPT"
+      },
+      "label": "email",
+      "revision": "2",
+      "xgboost": 1,
+      "recency": 6
+    }
+  ],
+  "xgboost": {
+    "top1": 1.0,
+    "top3": 1.0,
+    "mrr": 1.0,
+    "ndcg5": 1.0
+  },
+  "recency": {
+    "top1": 0.0,
+    "top3": 0.16666666666666666,
+    "mrr": 0.20416666666666664,
+    "ndcg5": 0.17693438527414176
+  }
+}
