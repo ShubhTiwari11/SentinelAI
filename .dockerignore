@@ -1,0 +1,16 @@
+**
+!requirements.txt
+!sentinel/
+!sentinel/*.py
+!migrations/
+!migrations/**
+!alembic.ini
+!web/
+!web/src/
+!web/src/**
+!web/*.json
+!web/*.ts
+!web/notices.mjs
+!web/*.html
+!web/*.svg
+**/__pycache__
