@@ -114,6 +114,10 @@ def test_holdout_and_ranking(tmp_path, monkeypatch):
     monkeypatch.setattr(model, "STATE", tmp_path)
     model.model.cache_clear()
     result = model.train()
+    for method in ("xgboost", "recency", "rule"):
+        assert len(result["positions"][method]) == len(test)
+        assert result[method] == model.evaluate(result["positions"][method])
+    assert result["xgboost"]["top1"] > result["rule"]["top1"] > result["recency"]["top1"]
     assert result["xgboost"]["mrr"] > result["recency"]["mrr"]
     for (e, label), position in zip(test[:15], result["positions"]["xgboost"]):
         ordered = model.rank(e)
