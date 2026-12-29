@@ -1,0 +1,40 @@
+name: SentinelAI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  console:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: make setup credentials
+      - run: web/node_modules/.bin/playwright install --with-deps chromium
+      - run: make test
+      - run: docker compose config --quiet
+      - run: docker build -t sentinelai:local .
+      - run: docker run --rm sentinelai:local k8sgpt version
+      - name: Install disposable lab tools
+        run: |
+          mkdir -p .local/bin
+          curl -fsSL https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64 -o .local/bin/kind
+          echo 'aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d  .local/bin/kind' | sha256sum -c -
+          chmod +x .local/bin/kind
+          curl -fsSL https://github.com/k8sgpt-ai/k8sgpt/releases/download/v0.4.41/k8sgpt_Linux_x86_64.tar.gz -o /tmp/sentinel-k8sgpt.tar.gz
+          echo 'e56b5cbe826dbf1e314075453105426acca2ad4410e64073d665c697c97208ed  /tmp/sentinel-k8sgpt.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/sentinel-k8sgpt.tar.gz -C .local/bin k8sgpt
+      - run: make lab simulate
+      - run: docker compose up --pull missing --wait -d
+      - run: SENTINEL_LAB=1 .venv/bin/pytest -q -m integration
+      - run: cd web && node live.mjs
+      - if: failure()
+        run: docker compose logs --tail 80 api worker init

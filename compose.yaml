@@ -1,0 +1,105 @@
+name: sentinelai
+x-env: &env
+  MODE: full
+  DATABASE_URL: postgresql+psycopg://sentinel:${SENTINEL_DB_PASSWORD:?Run make credentials}@db/sentinel
+  REDIS_URL: redis://redis:6379
+  KAFKA_BROKERS: kafka:9092
+x-app: &app
+  image: sentinelai:local
+  environment: *env
+  volumes: [models:/app/state]
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: sentinel
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: ${SENTINEL_DB_PASSWORD:?Run make credentials}
+    volumes: [data:/var/lib/postgresql/data]
+    ports: ["127.0.0.1:15432:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "sentinel"]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    ports: ["127.0.0.1:16379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+  kafka:
+    image: apache/kafka:4.1.1
+    ports: ["127.0.0.1:19092:19092"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093,HOST://:19092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,HOST://127.0.0.1:19092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_HEAP_OPTS: -Xmx256m -Xms128m
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes: [broker:/var/lib/kafka/data]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/localhost/9092'"]
+      interval: 5s
+      retries: 30
+  init:
+    <<: *app
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+    command: ["sh", "-ec", "alembic upgrade head && python -m sentinel.model"]
+  api:
+    <<: *app
+    depends_on:
+      init: {condition: service_completed_successfully}
+    environment:
+      <<: *env
+      KUBECONFIG: /lab/config
+      KUBE_CONTEXT: kind-sentinel-lab
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    networks: [default, kind]
+    ports: ["127.0.0.1:18080:8000"]
+    volumes: [models:/app/state, ./state/internal.yaml:/lab/config:ro]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/ready"]
+      interval: 10s
+      retries: 12
+  worker:
+    <<: *app
+    restart: on-failure
+    depends_on:
+      init: {condition: service_completed_successfully}
+    command: ["python", "-m", "sentinel.stream"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9101/metrics"]
+      interval: 10s
+      retries: 10
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes: [./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    ports: ["127.0.0.1:19090:9090"]
+  grafana:
+    image: grafana/grafana:12.2.1
+    volumes: [./deploy/grafana:/etc/grafana/provisioning:ro]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_SECURITY_ADMIN_PASSWORD: ${SENTINEL_GRAFANA_PASSWORD:?Run make credentials}
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    ports: ["127.0.0.1:3000:3000"]
+networks:
+  kind:
+    external: true
+volumes:
+  data:
+  broker:
+  models:

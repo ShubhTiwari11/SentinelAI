@@ -1,0 +1,124 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sentinelai
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: investigator
+  namespace: sentinelai
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: sentinelai-observer
+rules:
+  - apiGroups: [""]
+    resources: ["namespaces", "pods", "events", "nodes", "services", "persistentvolumeclaims"]
+    verbs: ["get","list","watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments","replicasets","statefulsets","daemonsets"]
+    verbs: ["get","list","watch"]
+  - apiGroups: ["batch"]
+    resources: ["jobs","cronjobs"]
+    verbs: ["get","list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: sentinelai-observer
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sentinelai-observer
+subjects:
+  - kind: ServiceAccount
+    name: investigator
+    namespace: sentinelai
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sentinelai
+  namespace: sentinelai
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: sentinelai}
+  template:
+    metadata:
+      labels: {app: sentinelai}
+    spec:
+      serviceAccountName: investigator
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      volumes:
+        - name: runtime
+          emptyDir: {}
+      initContainers:
+        - name: migrate
+          image: sentinelai:local
+          imagePullPolicy: IfNotPresent
+          command: ["alembic","upgrade","head"]
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
+          volumeMounts:
+            - {name: runtime, mountPath: /app/state}
+          envFrom:
+            - secretRef: {name: sentinelai-env}
+      containers:
+        - name: api
+          image: sentinelai:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {containerPort: 8000}
+          envFrom:
+            - secretRef: {name: sentinelai-env}
+          env:
+            - {name: MODE, value: full}
+            - {name: HOME, value: /app/state}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
+          volumeMounts:
+            - {name: runtime, mountPath: /app/state}
+          readinessProbe:
+            httpGet: {path: /api/ready, port: 8000}
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet: {path: /api/live, port: 8000}
+            timeoutSeconds: 5
+            initialDelaySeconds: 60
+            periodSeconds: 20
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+        - name: worker
+          image: sentinelai:local
+          imagePullPolicy: IfNotPresent
+          command: ["python","-m","sentinel.stream"]
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
+          volumeMounts:
+            - {name: runtime, mountPath: /app/state}
+          envFrom:
+            - secretRef: {name: sentinelai-env}
+          ports:
+            - {containerPort: 9101}
+          readinessProbe:
+            exec:
+              command: ["python","-c","import time, os; assert time.time()-os.stat('/tmp/worker-ready').st_mtime < 20"]
+            timeoutSeconds: 4
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sentinelai
+  namespace: sentinelai
+spec:
+  selector: {app: sentinelai}
+  ports:
+    - {name: http, port: 8000, targetPort: 8000}
+    - {name: worker, port: 9101, targetPort: 9101}
